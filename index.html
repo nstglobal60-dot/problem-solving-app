@@ -1,0 +1,590 @@
+Here is a complete, ready-to-run problem-solving app HTML document. You can save and open it in any browser to start working through issues using a structured method.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MindSolver | Structured Problem Solving App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0fc 0%, #d9e4f5 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            color: #1a2c3e;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 span {
+            font-size: 2.4rem;
+        }
+
+        .sub {
+            color: #2c5282;
+            font-weight: 500;
+            margin-top: 8px;
+            font-size: 1.1rem;
+            background: rgba(255,255,240,0.6);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* two column layout */
+        .problem-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+        }
+
+        /* left panel: problem definition & steps */
+        .problem-panel {
+            flex: 1.4;
+            min-width: 280px;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.6rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* right panel: solution & insights */
+        .solution-panel {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.6rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 6px solid #2b6cb0;
+            padding-left: 14px;
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e3a5f;
+        }
+
+        /* form elements */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #1e3a5f;
+            font-size: 0.9rem;
+            letter-spacing: -0.2px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2b6cb0;
+            box-shadow: 0 0 0 3px rgba(43,108,176,0.2);
+        }
+
+        button {
+            background: #2c5282;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        button:hover {
+            background: #1e3a5f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: #4a6f8f;
+        }
+
+        .btn-secondary:hover {
+            background: #2c5282;
+        }
+
+        .reset-btn {
+            background: #b91c1c;
+            margin-top: 12px;
+        }
+
+        .reset-btn:hover {
+            background: #991b1b;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* structured steps */
+        .steps-container {
+            margin: 1.8rem 0 0.8rem;
+        }
+
+        .step-item {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            margin-bottom: 12px;
+            border-left: 5px solid #90be6d;
+            transition: 0.1s linear;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2b6cb0;
+        }
+
+        .step-icon {
+            font-size: 1.3rem;
+        }
+
+        .step-text {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            color: #1f2d3a;
+            word-break: break-word;
+        }
+
+        .solution-content {
+            background: #fef9e3;
+            padding: 1.2rem;
+            border-radius: 1.5rem;
+            margin: 1.2rem 0;
+            border: 1px solid #ffecb3;
+        }
+
+        .solution-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            white-space: pre-line;
+            color: #2d3748;
+        }
+
+        .insight-card {
+            background: #e6f0fa;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .badge {
+            background: #2c5282;
+            color: white;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: rgba(0,0,0,0.05);
+        }
+
+        .empty-message {
+            color: #718096;
+            font-style: italic;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .card-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>
+            <span>🧠</span> MindSolver
+        </h1>
+        <div class="sub">structured problem solving · from chaos to clarity</div>
+    </div>
+
+    <div class="problem-layout">
+        <!-- LEFT COLUMN: problem definition + guided steps -->
+        <div class="problem-panel">
+            <div class="card-title">
+                📌 1. Define the problem
+            </div>
+            <div class="input-group">
+                <label>🎯 Problem title / summary</label>
+                <input type="text" id="problemTitle" placeholder="e.g., 'Team communication breakdown' or 'Time management crisis'" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>📝 Detailed description</label>
+                <textarea id="problemDesc" placeholder="Describe the issue clearly. What’s happening? Who is affected? Why does it matter?"></textarea>
+            </div>
+            <div class="input-group">
+                <label>🏷️ Problem category (optional)</label>
+                <select id="problemCategory">
+                    <option value="personal">Personal / Life</option>
+                    <option value="work">Work / Professional</option>
+                    <option value="technical">Technical / Coding</option>
+                    <option value="relationship">Relationships</option>
+                    <option value="creative">Creative / Project</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button id="generateBtn">✨ Generate solution steps</button>
+                <button id="clearProblemBtn" class="btn-secondary">🗑️ Clear fields</button>
+            </div>
+
+            <!-- GUIDED STEPS SECTION (automatically generated) -->
+            <div class="steps-container" id="stepsContainer">
+                <div class="card-title" style="margin-top: 0.4rem;">
+                    🧩 2. Structured problem-solving steps
+                </div>
+                <div id="stepsList">
+                    <div class="empty-message">
+                        ⚡ Enter your problem and click "Generate solution steps" <br> 
+                        — we'll build a custom action plan.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SOLUTION & INSIGHTS -->
+        <div class="solution-panel">
+            <div class="card-title">
+                💡 3. Actionable solution & insights
+            </div>
+            <div id="dynamicSolutionArea">
+                <div class="empty-message">
+                    🌱 Your personalized solution will appear here.<br>
+                    Use the structured steps to unlock clarity.
+                </div>
+            </div>
+
+            <hr>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-weight: 600; color:#2c5282;">🧠 Decision helper</span>
+                <button id="resetAllBtn" class="reset-btn" style="padding: 6px 14px;">⟳ Reset all</button>
+            </div>
+            <div class="insight-card" id="quickInsightCard">
+                <div class="badge">💭 quick insight</div>
+                <div id="quickInsightText">No problem analyzed yet. Define your issue to receive a smart perspective.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----- DOM elements -----
+    const problemTitleInput = document.getElementById('problemTitle');
+    const problemDescInput = document.getElementById('problemDesc');
+    const problemCategorySelect = document.getElementById('problemCategory');
+    const generateBtn = document.getElementById('generateBtn');
+    const clearProblemBtn = document.getElementById('clearProblemBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
+    const stepsListDiv = document.getElementById('stepsList');
+    const dynamicSolutionArea = document.getElementById('dynamicSolutionArea');
+    const quickInsightTextSpan = document.getElementById('quickInsightText');
+
+    // ----- helper functions: dynamic steps & solution generator -----
+    function generateProblemSolvingFramework(title, description, category) {
+        // if no title or desc, fallback to generic
+        const effectiveTitle = title.trim() === "" ? "current challenge" : title.trim();
+        const effectiveDesc = description.trim() === "" ? "Please provide more context for a precise breakdown." : description.trim();
+
+        // Step 1: Clarify & define
+        const step1 = `🎯 1. Clarify & define: "${effectiveTitle}".\n   • What exactly is the core issue? ${effectiveDesc.substring(0, 120)}${effectiveDesc.length > 120 ? '…' : ''}\n   • Who is involved? What are the tangible effects?`;
+
+        // Step 2: Root cause analysis (category aware)
+        let step2 = `🔍 2. Root cause exploration:\n   • Ask "Why?" at least 3 times to uncover underlying factors.\n   • Consider external constraints, personal habits, or missing resources.\n   • For ${category} domain: look at patterns and previous attempts.`;
+        if (category === "technical") {
+            step2 = `🔧 2. Technical root cause analysis:\n   • Isolate variables: check recent changes, logs, or dependencies.\n   • Reproduce the issue systematically.\n   • Consider knowledge gaps or tool misconfiguration.`;
+        } else if (category === "relationship") {
+            step2 = `❤️ 2. Interpersonal dynamics:\n   • Identify unspoken needs or expectations.\n   • Evaluate communication styles and emotional triggers.\n   • Seek perspective from all sides.`;
+        } else if (category === "work") {
+            step2 = `💼 2. Workflow & structural causes:\n   • Map processes: bottlenecks, unclear ownership, deadlines.\n   • Assess resource allocation and stakeholder alignment.`;
+        }
+
+        // Step 3: Generate potential solutions (brainstorm)
+        const step3 = `💭 3. Ideate potential solutions:\n   • List at least 3 distinct approaches.\n   • Combine ideas: what if you had unlimited resources? What constraints exist?\n   • Think both short-term fixes and long-term strategies.`;
+
+        // Step 4: Evaluate & select best option (pros/cons)
+        const step4 = `⚖️ 4. Evaluate & decide:\n   • Compare feasibility, impact, and risks.\n   • Pick the most viable solution based on current energy & time.\n   • Create a mini-experiment to test the chosen approach.`;
+
+        // Step 5: Action plan & next steps
+        const step5 = `📋 5. Concrete action plan:\n   • Break into 3 small, measurable tasks.\n   • Set a timeline (next 24h / 1 week).\n   • Identify accountability (someone to share progress).`;
+
+        return [step1, step2, step3, step4, step5];
+    }
+
+    // generate a full solution text based on steps + user input + category
+    function buildSolutionText(title, description, category, stepsArray) {
+        const problemTitleClean = title.trim() || "Your problem";
+        const descClean = description.trim() || "No detailed description provided.";
+        // Extract key elements from steps for inspiration
+        const rootCauseHint = stepsArray[1] || "Root cause analysis needed.";
+        const brainstormHint = stepsArray[2] || "Brainstorm creative solutions.";
+        
+        let tailoredAdvice = "";
+        if (category === "technical") {
+            tailoredAdvice = "🔧 Technical edge: Consider writing a minimal reproduction, rubber-duck debugging, or pair programming. Automate where possible.";
+        } else if (category === "work") {
+            tailoredAdvice = "📈 Work optimization: Delegate, set clear priorities, and schedule a feedback loop with stakeholders. Use SMART goals.";
+        } else if (category === "relationship") {
+            tailoredAdvice = "💬 Relationship booster: Use 'I feel...' statements, active listening, and schedule a calm conversation. Empathy first.";
+        } else if (category === "personal") {
+            tailoredAdvice = "🌿 Personal growth: Break habits into micro-changes, practice self-compassion, and track small wins. Reflect daily.";
+        } else if (category === "creative") {
+            tailoredAdvice = "🎨 Creative spark: Embrace constraints, try freewriting, moodboarding, or reverse brainstorming. Iterate fast.";
+        } else {
+            tailoredAdvice = "⚡ General strategy: Stay curious, test assumptions, and seek external feedback. Progress > perfection.";
+        }
+        
+        // Build final solution with clear formatting
+        return `🎯 **SOLUTION BLUEPRINT**\n\nBased on your problem: “${problemTitleClean}”\nCategory: ${category}\n\n✅ 1. **Immediate action**: \n   • Start with the first small step from your action plan. \n   • Clarify one unknown today: ask a clarifying question or gather one missing fact.\n\n✅ 2. **Apply root cause insights**: \n   ${rootCauseHint.substring(0, 150)}...\n   Address the deepest driver, not just symptoms.\n\n✅ 3. **Creative execution**: \n   ${brainstormHint.substring(0, 130)}...\n   Combine two different approaches to create a hybrid solution.\n\n✅ 4. **Accountability & tracking**: \n   • Write down your 3 action tasks on paper or digital tracker.\n   • Set a 30-minute daily focus block for 3 days.\n   • Share your goal with a friend or mentor.\n\n✨ **Expert tip**: ${tailoredAdvice}\n\n📌 *Next step*: Pick the smallest possible step from your action plan and do it within the next 2 hours. Momentum builds clarity.`;
+    }
+
+    // generate dynamic insight based on user data
+    function generateQuickInsight(title, description, category) {
+        const hasDesc = description.trim().length > 10;
+        if (!title.trim() && !description.trim()) {
+            return "✨ No problem defined yet. Describe what's blocking you, and we'll generate a structured path to clarity.";
+        }
+        const core = title.trim() || "this challenge";
+        if (category === "technical") {
+            return `💡 Insight: Technical problems often hide in assumptions. Re-check your environment, isolate variables, and don't hesitate to simplify. For "${core}", a step-by-step debug mindset is your best friend.`;
+        } else if (category === "relationship") {
+            return `🤝 Insight: Many relationship tensions stem from unmet expectations. Try to articulate your needs clearly and listen without planning your response. For "${core}", patience and small consistent gestures create breakthroughs.`;
+        } else if (category === "work") {
+            return `📊 Insight: Work-related friction often comes from unclear priorities or overload. Use Eisenhower matrix: separate urgent vs important. For "${core}", start by negotiating deadlines or clarifying deliverables.`;
+        } else {
+            return `🌱 Insight: Growth happens when we reframe problems as puzzles. For "${core}", identify one small action that would make you feel 5% better today. Iterate. Self-awareness + action = transformation.`;
+        }
+    }
+
+    // main function to refresh everything (steps, solution, insight)
+    function refreshProblemSolving() {
+        const title = problemTitleInput.value;
+        const description = problemDescInput.value;
+        const category = problemCategorySelect.value;
+
+        // if both empty: show friendly placeholder
+        if (!title.trim() && !description.trim()) {
+            stepsListDiv.innerHTML = `<div class="empty-message">✨ Add a problem title or description — we’ll generate a custom step-by-step framework.</div>`;
+            dynamicSolutionArea.innerHTML = `<div class="empty-message">📭 Waiting for problem input. Enter details and generate structured solution.</div>`;
+            quickInsightTextSpan.innerText = "Awaiting problem context. Type your challenge above ☝️";
+            return;
+        }
+
+        // Generate steps array
+        const steps = generateProblemSolvingFramework(title, description, category);
+        
+        // Render steps nicely
+        const stepsHtml = steps.map((step, idx) => {
+            // split step into header and text nicely (first part before newline)
+            let stepHeader = step.split('\n')[0];
+            let stepBody = step.substring(stepHeader.length).trim();
+            let icon = "";
+            if (idx === 0) icon = "🔎";
+            else if (idx === 1) icon = "🧩";
+            else if (idx === 2) icon = "💡";
+            else if (idx === 3) icon = "⚖️";
+            else icon = "📌";
+            return `
+                <div class="step-item">
+                    <div class="step-header">
+                        <span class="step-icon">${icon}</span>
+                        <span>${stepHeader.replace(/^\d+\.\s*/, '')}</span>
+                    </div>
+                    <div class="step-text">${escapeHtml(stepBody.replace(/\n/g, '<br>'))}</div>
+                </div>
+            `;
+        }).join('');
+        
+        stepsListDiv.innerHTML = stepsHtml;
+        
+        // Generate full solution text
+        const solutionFullText = buildSolutionText(title, description, category, steps);
+        dynamicSolutionArea.innerHTML = `
+            <div class="solution-content">
+                <div class="solution-text">${escapeHtml(solutionFullText).replace(/\n/g, '<br>')}</div>
+            </div>
+            <div style="margin-top: 8px; font-size:0.8rem; text-align:right; opacity:0.7;">⚡ based on structured method</div>
+        `;
+        
+        // Update insight
+        const insightMsg = generateQuickInsight(title, description, category);
+        quickInsightTextSpan.innerText = insightMsg;
+    }
+    
+    // simple escape to avoid XSS
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+    
+    // clear only problem fields (title + description)
+    function clearProblemFields() {
+        problemTitleInput.value = "";
+        problemDescInput.value = "";
+        // but keep category selection as is? yes, that's fine.
+        // then refresh to show empty state
+        refreshProblemSolving();
+    }
+    
+    // full reset (including category reset to default)
+    function fullReset() {
+        problemTitleInput.value = "";
+        problemDescInput.value = "";
+        problemCategorySelect.value = "personal";
+        refreshProblemSolving();
+    }
+    
+    // event listeners
+    generateBtn.addEventListener('click', () => {
+        // if both title and desc empty -> gentle reminder but still generate with placeholder
+        if (problemTitleInput.value.trim() === "" && problemDescInput.value.trim() === "") {
+            // set a friendly placeholder message for demonstration but let generation happen
+            // we still call refresh to show steps based on empty fields, which shows 'current challenge'
+            refreshProblemSolving();
+            // tiny extra: optional notification but just refresh works
+        } else {
+            refreshProblemSolving();
+        }
+    });
+    
+    clearProblemBtn.addEventListener('click', clearProblemFields);
+    resetAllBtn.addEventListener('click', fullReset);
+    
+    // auto update on category change or small debounce? Provide instant re-generation when category changes (to refine steps)
+    problemCategorySelect.addEventListener('change', () => {
+        if (problemTitleInput.value.trim() !== "" || problemDescInput.value.trim() !== "") {
+            refreshProblemSolving();
+        } else {
+            // still refresh to update insight maybe
+            refreshProblemSolving();
+        }
+    });
+    
+    // optional: if user wants realtime while typing? we add 'input' events for better UX but could be noisy, but good
+    // Let's add lightweight debounce for title and description to make app feel responsive
+    let debounceTimer;
+    function handleInputChange() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            // only refresh if there is some content or previous content was cleared, but always keep consistent
+            refreshProblemSolving();
+        }, 400);
+    }
+    problemTitleInput.addEventListener('input', handleInputChange);
+    problemDescInput.addEventListener('input', handleInputChange);
+    
+    // initial call: show empty state friendly
+    refreshProblemSolving();
+    
+    // additional style for better readability
+    const style = document.createElement('style');
+    style.textContent = `
+        .step-text br {
+            margin-bottom: 6px;
+        }
+        .solution-text br {
+            margin-bottom: 8px;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
+```
